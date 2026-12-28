@@ -135,6 +135,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.1.1:** adds asset.json, which lists the version and what this needs
 - **1.1.0:** adds a slot and bolt for a hasp, and a cutter to make room for them. Existing locks look the same
 - **1.0.0:** first version

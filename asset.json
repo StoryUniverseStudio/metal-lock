@@ -1,13 +1,23 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "metal-lock",
   "title": "Metal lock",
   "description": "One adjustable lock plate for Blender, for chests, doors, cupboards and drawers.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-lock",
+  "tags": [
+    "chest",
+    "door",
+    "drawer",
+    "hardware",
+    "iron",
+    "lock",
+    "metalwork"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   },
