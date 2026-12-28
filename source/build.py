@@ -19,6 +19,7 @@ READY_MADE = [   # name, settings, levels
     ('Shield lock 115', dict(Outline='Shield', Height=0.115, Keyhole_position=0.008), ALL),
     ('Door lock 120', dict(Outline='Rounded', Height=0.12, Width=0.06), ALL),
     ('Bolt lock 100', dict(Bolt=True, Cover_swing=-1.6), ALL),
+    ('Hasp lock 100', dict(Width=0.094, Keyhole_position=-0.015, Hasp_slot=True, Hasp_bolt=True), ALL),
     ('Drawer lock 60', dict(Outline='Oval', Height=0.06, Width=0.042, Thickness=0.0015, Hole_size=0.0035, Hole_margin=0.007, Keyhole_width=0.006, Keyhole_height=0.014, Slot_width=0.003, Cover=False), ALL),
 ]
 FILES = [(l, l, lambda n: True) for l in ALL]   # file suffix, level, which ready-made pieces
@@ -53,7 +54,8 @@ def save(suffix=''):
 sockets = lambda mats: {n.replace(' ', '_'): m for n, m in mats.items()}
 s, mats = fresh(); g = model.build(*parts()); g.asset_mark()
 o = model.new(NAME, g, s.collection, Detail='Standard', **sockets(mats), **DEFAULT); o.asset_mark()
-cut = model.new_cutter('Keyhole cutter', model.build_cutter(), s.collection); cut.location.x = .12; cut.modifiers[0].node_group.asset_mark(); cut.asset_mark(); save()
+cut = model.new_cutter('Keyhole cutter', model.build_cutter(), s.collection); cut.location.x = .12; cut.modifiers[0].node_group.asset_mark(); cut.asset_mark()
+pocket = model.new_pocket('Pocket cutter', model.build_pocket(), s.collection); pocket.location = .24, 0, 0; pocket.modifiers[0].node_group.asset_mark(); pocket.asset_mark(); save()
 for suffix, level, wanted in FILES:
     s, mats = fresh(); g = model.build(*parts()); col = bpy.data.collections.new(NAME + 's'); s.collection.children.link(col); y = 0
     for i, (n, settings, levels) in enumerate(READY_MADE):

@@ -1,6 +1,6 @@
 # Metal lock: notes for AI agents
 
-One adjustable lock plate with a keyhole, a swinging cover and a sliding bolt. It holds no shape code of its own apart from the keyhole cutter: it places two `Metal sheet`, one `Metal fastener` and one `Metal bar` node groups. It's made for Blender only, with geometry nodes. `README.md` explains every setting to people. This file covers what you need to use or change it.
+One adjustable lock plate with a keyhole, a swinging cover and a sliding bolt. It holds no shape code of its own apart from the two cutters: it places two `Metal sheet`, one `Metal fastener` and two `Metal bar` node groups. It's made for Blender only, with geometry nodes. `README.md` explains every setting to people. This file covers what you need to use or change it.
 
 ## Files
 
@@ -46,6 +46,8 @@ for name, value in settings.items():
 - **Keys:** [metal-key](https://github.com/StoryUniverseStudio/metal-key) fits when Keyhole width, Keyhole height and Slot width match.
 - **Cover swing** is in radians, and turns around the rivet above the keyhole.
 - **The bolt** runs behind the plate, inside the wood, and starts just above the keyhole. It is off by default.
+- **The hasp slot and bolt** are off by default. Slot position is from the middle of the plate, not from the keyhole. Locked goes from 0 to 1.
+- **`Pocket cutter`** clears the wood for the loop and bolt. Put it at the middle of the slot, with the lock's rotation, and use it like the keyhole cutter.
 - **Holes** go down both sides of a square plate and down the middle of the others, so they never land outside the outline.
 - **Background has no keyhole or holes.**
 

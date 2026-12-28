@@ -31,6 +31,14 @@ The back of the plate is at Z = 0, the front faces +Z, and the slot points down,
 
 It doesn't render. Depth sets how far it goes in, so keep it less than the thickness of the wood to stop light showing through.
 
+## Using it with a hasp
+
+![A hasp lifted off the lock, with the slot showing](images/hasp.jpg)
+
+Turn on **Hasp slot** and **Hasp bolt**, and add a [Metal hasp](https://github.com/StoryUniverseStudio/metal-hasp). Its loop drops into the slot, and **Locked** slides the bolt through it.
+
+The loop and bolt need space in the wood. `Metal lock.blend` has a **Pocket cutter** for that. Use it like the keyhole cutter, but put it at the middle of the slot.
+
 ## Settings
 
 | Setting | What it does |
@@ -45,6 +53,9 @@ It doesn't render. Depth sets how far it goes in, so keep it less than the thick
 | Keyhole width, Keyhole height, Slot width | The keyhole |
 | Cover | Turns the cover on or off |
 | Bolt, Bolt direction | Turns the bolt on, going sideways or up |
+| Hasp slot, position, length and width | A slot for the loop on a [Metal hasp](https://github.com/StoryUniverseStudio/metal-hasp) |
+| Hasp bolt, Locked | A bolt behind the slot. 1 goes through the loop, and 0 is clear of it |
+| Hasp bolt depth | How far behind the surface it runs |
 | Bolt width, Bolt depth | Its size, and how far behind the surface it runs |
 | Seed | A different one for each number |
 | Unevenness, Hammer marks, Edge wear | From machine-made to hand-forged |
@@ -62,6 +73,7 @@ There's no mechanism inside. The keyhole and nail holes don't show at Background
 | Shield lock 115 | Shield | Cover |
 | Door lock 120 | Rounded | Cover |
 | Bolt lock 100 | Square | Cover swung aside, bolt out |
+| Hasp lock 100 | Square | Cover, slot and bolt for a hasp |
 | Drawer lock 60 | Oval | None |
 
 Covers and bolts are fixed in the ready-made ones, so use the adjustable lock for anything that moves. Nails aren't included, but [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) has some that fit.
@@ -123,4 +135,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** adds a slot and bolt for a hasp, and a cutter to make room for them. Existing locks look the same
 - **1.0.0:** first version

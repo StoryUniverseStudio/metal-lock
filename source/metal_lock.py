@@ -25,6 +25,8 @@ def build(sheet, fastener, bar):
     for n, d, tip in cond: S(p, n, 'Float', d, 0, 1, 'FACTOR', tip)
     p = I.new_panel('Materials'); S(p, 'Metal', 'Material')
     detail = S(None, 'Detail', 'Menu', tip='Hero for close-ups, Standard for a few metres away, Background for filling a scene')
+    p = I.new_panel('Hasp'); S(p, 'Hasp slot', 'Bool', False, tip='A slot for the loop on a Metal hasp'); S(p, 'Hasp slot position', 'Float', .03, -1, 1, 'DISTANCE', 'Up or down from the middle of the plate'); S(p, 'Hasp slot length', 'Float', .0245, .003, .5, 'DISTANCE'); S(p, 'Hasp slot width', 'Float', .0065, .002, .1, 'DISTANCE')
+    S(p, 'Hasp bolt', 'Bool', False, tip='A bolt behind the slot, which holds the loop'); S(p, 'Locked', 'Float', 1., 0, 1, 'FACTOR', '1 is through the loop, and 0 is clear of it'); S(p, 'Hasp bolt depth', 'Float', .0055, 0, .2, 'DISTANCE', 'How far behind the surface it runs')
     gi = N('NodeGroupInput').outputs
     def put(v, s):
         if isinstance(v, bpy.types.NodeSocket): L(v, s)
@@ -55,7 +57,7 @@ def build(sheet, fastener, bar):
         n = N('GeometryNodeSwitch'); n.input_type = 'GEOMETRY'; L(gi[socket], n.inputs[0]); L(geo, n.inputs[2]); return n.outputs[0]
     T = gi['Thickness']; rad = mul(gi['Keyhole width'], .5); drop = sub(gi['Keyhole height'], rad); seed = mul(gi['Seed'], 4); up_ = lambda a, b: add(mul(sub(1, up), a), mul(up, b)); out = N('GeometryNodeJoinGeometry'); quarter = (0, 0, math.pi / 2)
     # the plate. Its End 1 points down
-    n = part(sheet, Length=gi['Height'], Width=gi['Width'], Thickness=T, Tip_length=gi['Point length'], Holes=gi['Holes'], Hole_rows=add(1, m('LESS_THAN', shape, .5)), Hole_size=gi['Hole size'], Hole_margin=gi['Hole margin'], Keyhole=True, Keyhole_position=gi['Keyhole position'], Keyhole_width=gi['Keyhole width'], Keyhole_height=gi['Keyhole height'], Slot_width=gi['Slot width'], Seed=seed)
+    n = part(sheet, Length=gi['Height'], Width=gi['Width'], Thickness=T, Tip_length=gi['Point length'], Holes=gi['Holes'], Hole_rows=add(1, m('LESS_THAN', shape, .5)), Hole_size=gi['Hole size'], Hole_margin=gi['Hole margin'], Keyhole=True, Keyhole_position=gi['Keyhole position'], Keyhole_width=gi['Keyhole width'], Keyhole_height=gi['Keyhole height'], Slot_width=gi['Slot width'], Opening=gi['Hasp slot'], Opening_position=gi['Hasp slot position'], Opening_length=gi['Hasp slot length'], Opening_width=gi['Hasp slot width'], Seed=seed)
     name(shape, n.inputs['End 1'], OUTLINES); name(shape, n.inputs['End 2'], ('Square', 'Rounded', 'Oval', 'Square')); L(place(n.outputs[0], xyz(0, mul(gi['Keyhole position'], -1), 0), quarter), out.inputs[0])
     # the cover hangs from a rivet just above the keyhole
     wide = add(gi['Keyhole width'], .007); above = add(rad, mul(wide, .45)); top = mul(wide, .36); long = add(add(above, add(drop, .004)), top); thick = .0016
@@ -66,6 +68,10 @@ def build(sheet, fastener, bar):
     bw = gi['Bolt width']; start = add(rad, .004); edge = sub(mul(gi['Height'], .5), gi['Keyhole position']); reach = add(up_(mul(gi['Width'], .5), sub(edge, start)), gi['Bolt out'])
     n = part(bar, Shape='Straight', Length=reach, Section='Square', Bar_width=bw, Flatness=.4, Edge_radius=.001, End_1='Cut', End_2='Cut', Seed=add(seed, 3)); mid = mul(reach, .5)
     L(wanted('Bolt', place(n.outputs[0], xyz(up_(mid, 0), add(start, up_(mul(bw, .5), mid)), mul(gi['Bolt depth'], -1)), xyz(0, 0, mul(up, math.pi / 2)))), out.inputs[0])
+    # the hasp's own bolt slides sideways behind the slot
+    long = mul(gi['Hasp slot width'], 4); clear = add(add(mul(long, .5), mul(gi['Hasp slot width'], .5)), .0015)
+    n = part(bar, Shape='Straight', Length=long, Section='Square', Bar_width=mul(gi['Hasp slot length'], .285), Flatness=.4, Edge_radius=.0006, End_1='Cut', End_2='Cut', Seed=add(seed, 3))
+    L(wanted('Hasp bolt', place(n.outputs[0], xyz(mul(clear, sub(gi['Locked'], 1)), sub(gi['Hasp slot position'], gi['Keyhole position']), mul(gi['Hasp bolt depth'], -1)), (0, 0, 0))), out.inputs[0])
     L(out.outputs[0], N('NodeGroupOutput').inputs[0]); outline.default_value = 'Square'; way.default_value = 'Sideways'; detail.default_value = 'Hero'; return g
 
 
@@ -109,3 +115,19 @@ def setin(md, **k):
 
 def new_cutter(name, g, col, **k):
     o = new(name, g, col, **k); o.modifiers[0].name = 'Keyhole cutter'; o.display_type = 'WIRE'; o.hide_render = True; return o
+
+
+def build_pocket():   # a plain block for cutting the space behind the plate, where a hasp's loop and bolt go
+    g = bpy.data.node_groups.new('Pocket cutter', 'GeometryNodeTree'); g.is_modifier = True; I = g.interface; N = g.nodes.new; L = g.links.new
+    I.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry'); I.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    for n, d, tip in (('Width', .066, 'Side to side'), ('Height', .025, 'Up and down'), ('Depth', .015, 'How far it goes in. Keep it less than the thickness of the wood')):
+        q = I.new_socket(n, in_out='INPUT', socket_type='NodeSocketFloat'); q.default_value = d; q.min_value = .001; q.subtype = 'DISTANCE'; q.description = tip
+    I.new_socket('Material', in_out='INPUT', socket_type='NodeSocketMaterial').description = 'Of the wood it cuts'
+    gi = N('NodeGroupInput').outputs; size = N('ShaderNodeCombineXYZ'); cube = N('GeometryNodeMeshCube'); half = N('ShaderNodeMath'); half.operation = 'MULTIPLY_ADD'; half.inputs[1].default_value = -.5; half.inputs[2].default_value = .0005; at = N('ShaderNodeCombineXYZ'); move = N('GeometryNodeTransform'); paint = N('GeometryNodeSetMaterial')
+    for i, n in enumerate(('Width', 'Height', 'Depth')): L(gi[n], size.inputs[i])
+    L(size.outputs[0], cube.inputs['Size']); L(gi['Depth'], half.inputs[0]); L(half.outputs[0], at.inputs[2]); L(cube.outputs[0], move.inputs['Geometry']); L(at.outputs[0], move.inputs['Translation']); L(move.outputs[0], paint.inputs['Geometry']); L(gi['Material'], paint.inputs['Material'])
+    uv = N('GeometryNodeStoreNamedAttribute'); uv.data_type = 'FLOAT2'; uv.domain = 'CORNER'; uv.inputs['Name'].default_value = 'UVMap'; L(paint.outputs[0], uv.inputs['Geometry']); L(N('GeometryNodeInputPosition').outputs[0], uv.inputs['Value']); L(uv.outputs[0], N('NodeGroupOutput').inputs[0]); return g
+
+
+def new_pocket(name, g, col, **k):
+    o = new(name, g, col, **k); o.modifiers[0].name = 'Pocket cutter'; o.display_type = 'WIRE'; o.hide_render = True; return o
