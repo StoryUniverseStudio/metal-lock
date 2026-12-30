@@ -6,12 +6,20 @@ One adjustable lock plate for Blender, for chests, doors, cupboards and drawers.
 
 - **It works:** swing the cover and slide the bolt with one setting each, or animate them
 - **Keys that fit:** give [Metal key](https://github.com/StoryUniverseStudio/metal-key) the same three keyhole sizes
-- **Built from other parts:** a [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet), a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) and a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar). All are included in the files, so there's nothing else to download
+- **Built from other parts:** a [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet), a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) and a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar). The adjustable file links to them, so it needs their folders beside this one. The ready-made files work on their own
 - **Real geometry:** hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
+
+The adjustable file links to [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet), [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) and [Metal bar](https://github.com/StoryUniverseStudio/metal-bar). This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/metal-lock
+python3 asset-format/asset_tool.py fetch metal-lock
+```
 
 1. **For an adjustable one,** open `Metal lock.blend`, or append the **Metal lock** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 2. **For a ready-made one,** append it from the Hero, Standard or Background file.
@@ -99,7 +107,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Rebuilding it
 
-The scripts are in `source`. They reuse the node groups from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) and [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) and [metal-bar](https://github.com/StoryUniverseStudio/metal-bar), so clone those into folders beside this one first. Then, from this folder, run:
+The scripts are in `source`. They link to the node groups from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) and [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) and [metal-bar](https://github.com/StoryUniverseStudio/metal-bar), so clone those into folders beside this one first. Then, from this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -135,6 +143,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** the adjustable file links to its parts instead of holding copies, so it needs their folders beside it. The shapes and settings are the same
 - **1.1.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.1.1:** adds asset.json, which lists the version and what this needs
 - **1.1.0:** adds a slot and bolt for a hasp, and a cutter to make room for them. Existing locks look the same

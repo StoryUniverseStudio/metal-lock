@@ -1,31 +1,277 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "metal-lock",
   "title": "Metal lock",
   "description": "One adjustable lock plate for Blender, for chests, doors, cupboards and drawers.",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-lock",
-  "tags": [
-    "chest",
-    "door",
-    "drawer",
-    "hardware",
-    "iron",
-    "lock",
-    "metalwork"
-  ],
+  "tags": ["chest", "door", "drawer", "hardware", "iron", "lock", "metalwork"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
-    "build": {
-      "StoryUniverseStudio/metal-sheet": "1.2.1",
-      "StoryUniverseStudio/metal-fastener": "1.0.2",
-      "StoryUniverseStudio/metal-bar": "1.0.1"
-    }
+    "open": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-fastener": "1.0.3", "StoryUniverseStudio/metal-sheet": "1.2.2"},
+    "build": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-fastener": "1.0.3", "StoryUniverseStudio/metal-sheet": "1.2.2"}
+  },
+  "interface": {
+    "offers": [
+      {
+        "name": "Keyhole cutter",
+        "kind": "node_group",
+        "file": "Metal lock.blend",
+        "settings": [
+          {
+            "name": "Keyhole width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.011,
+            "min": 0.002,
+            "max": 0.2,
+            "description": "Use the same three sizes as the lock"
+          },
+          {"name": "Keyhole height", "type": "number", "unit": "m", "default": 0.026, "min": 0.003, "max": 0.5},
+          {"name": "Slot width", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.1},
+          {"name": "Room", "type": "number", "unit": "m", "default": 0.0005, "min": 0.0, "max": 0.05, "description": "Extra on every side"},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.04, "min": 0.001, "max": 5.0, "description": "How far it goes in"}
+        ],
+        "slots": ["Material"]
+      },
+      {
+        "name": "Metal lock",
+        "kind": "node_group",
+        "file": "Metal lock.blend",
+        "settings": [
+          {
+            "name": "Cover swing",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -3.14159,
+            "max": 3.14159,
+            "description": "0 hangs over the keyhole"
+          },
+          {
+            "name": "Bolt out",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How far the bolt sticks out past the plate"
+          },
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Outline", "type": "choice", "default": "Square", "choices": ["Square", "Rounded", "Oval", "Shield"]},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.1, "min": 0.01, "max": 2.0},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.09, "min": 0.01, "max": 2.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.002, "min": 0.0005, "max": 0.03},
+          {
+            "name": "Point length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.07,
+            "min": 0.005,
+            "max": 2.0,
+            "description": "For a shield, where the sides start to curve in"
+          },
+          {
+            "name": "Holes",
+            "type": "integer",
+            "default": 2,
+            "min": 0,
+            "max": 50,
+            "description": "From top to bottom. A square plate has them down both sides, others down the middle"
+          },
+          {"name": "Hole size", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.05, "description": "Diameter"},
+          {
+            "name": "Hole margin",
+            "type": "number",
+            "unit": "m",
+            "default": 0.011,
+            "min": 0.002,
+            "max": 0.5,
+            "description": "From the top and bottom"
+          },
+          {
+            "name": "Keyhole position",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 1.0,
+            "description": "Up or down from the middle of the plate"
+          },
+          {
+            "name": "Keyhole width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.011,
+            "min": 0.002,
+            "max": 0.2,
+            "description": "Of the round part. Use the same three sizes in Metal key"
+          },
+          {
+            "name": "Keyhole height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.026,
+            "min": 0.003,
+            "max": 0.5,
+            "description": "Top to bottom"
+          },
+          {"name": "Slot width", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.1},
+          {"name": "Cover", "type": "boolean", "default": true, "description": "A small plate on a rivet, to keep dust out"},
+          {"name": "Bolt", "type": "boolean", "default": false},
+          {"name": "Bolt direction", "type": "choice", "default": "Sideways", "choices": ["Sideways", "Up"]},
+          {"name": "Bolt width", "type": "number", "unit": "m", "default": 0.016, "min": 0.002, "max": 0.2},
+          {
+            "name": "Bolt depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.0,
+            "max": 0.5,
+            "description": "How far behind the surface it runs"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different handle for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy, from being forged by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow, overlapping dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          },
+          {"name": "Hasp slot", "type": "boolean", "default": false, "description": "A slot for the loop on a Metal hasp"},
+          {
+            "name": "Hasp slot position",
+            "type": "number",
+            "unit": "m",
+            "default": 0.03,
+            "min": -1.0,
+            "max": 1.0,
+            "description": "Up or down from the middle of the plate"
+          },
+          {"name": "Hasp slot length", "type": "number", "unit": "m", "default": 0.0245, "min": 0.003, "max": 0.5},
+          {"name": "Hasp slot width", "type": "number", "unit": "m", "default": 0.0065, "min": 0.002, "max": 0.1},
+          {"name": "Hasp bolt", "type": "boolean", "default": false, "description": "A bolt behind the slot, which holds the loop"},
+          {
+            "name": "Locked",
+            "type": "number",
+            "unit": "factor",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "1 is through the loop, and 0 is clear of it"
+          },
+          {
+            "name": "Hasp bolt depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0055,
+            "min": 0.0,
+            "max": 0.2,
+            "description": "How far behind the surface it runs"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {
+        "name": "Pocket cutter",
+        "kind": "node_group",
+        "file": "Metal lock.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.066, "min": 0.001, "description": "Side to side"},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.025, "min": 0.001, "description": "Up and down"},
+          {
+            "name": "Depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.015,
+            "min": 0.001,
+            "description": "How far it goes in. Keep it less than the thickness of the wood"
+          }
+        ],
+        "slots": ["Material"],
+        "attributes": ["UVMap"]
+      },
+      {"name": "Keyhole cutter", "kind": "object", "file": "Metal lock.blend"},
+      {"name": "Metal lock", "kind": "object", "file": "Metal lock.blend"},
+      {"name": "Pocket cutter", "kind": "object", "file": "Metal lock.blend"}
+    ],
+    "ready_made": [
+      {
+        "file": "Metal lock - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Bolt lock 100", "size": [0.1019, 0.1, 0.0237]},
+          {"name": "Chest lock 100", "size": [0.0915, 0.1, 0.0068]},
+          {"name": "Door lock 120", "size": [0.0607, 0.12, 0.0067]},
+          {"name": "Drawer lock 60", "size": [0.0419, 0.06, 0.0018]},
+          {"name": "Hasp lock 100", "size": [0.0949, 0.1, 0.0144]},
+          {"name": "Shield lock 115", "size": [0.0905, 0.115, 0.0067]}
+        ]
+      },
+      {
+        "file": "Metal lock - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Bolt lock 100", "size": [0.1019, 0.1, 0.0236]},
+          {"name": "Chest lock 100", "size": [0.0915, 0.1, 0.0067]},
+          {"name": "Door lock 120", "size": [0.0607, 0.12, 0.0067]},
+          {"name": "Drawer lock 60", "size": [0.0419, 0.06, 0.0018]},
+          {"name": "Hasp lock 100", "size": [0.0949, 0.1, 0.0144]},
+          {"name": "Shield lock 115", "size": [0.0905, 0.115, 0.0067]}
+        ]
+      },
+      {
+        "file": "Metal lock - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Bolt lock 100", "size": [0.102, 0.1, 0.0233]},
+          {"name": "Chest lock 100", "size": [0.09, 0.1, 0.0067]},
+          {"name": "Door lock 120", "size": [0.06, 0.12, 0.0067]},
+          {"name": "Drawer lock 60", "size": [0.0418, 0.06, 0.0015]},
+          {"name": "Hasp lock 100", "size": [0.094, 0.1, 0.0142]},
+          {"name": "Shield lock 115", "size": [0.09, 0.115, 0.0067]}
+        ]
+      }
+    ]
   }
 }
