@@ -6,7 +6,7 @@ One adjustable lock plate for Blender, for chests, doors, cupboards and drawers.
 
 - **It works:** swing the cover and slide the bolt with one setting each, or animate them
 - **Keys that fit:** give [Metal key](https://github.com/StoryUniverseStudio/metal-key) the same three keyhole sizes
-- **Built from other parts:** a [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet), a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) and a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar). The adjustable file links to them, so it needs their folders beside this one. The ready-made files work on their own
+- **Built from other parts:** a [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet), a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) and a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar). The adjustable file links to them, so it needs their folders beside this one. The finished shapes work on their own
 - **Real geometry:** hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **CC0:** free for anything, with no credit needed
@@ -22,7 +22,7 @@ python3 asset-format/asset_tool.py fetch metal-lock
 ```
 
 1. **For an adjustable one,** open `Metal lock.blend`, or append the **Metal lock** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder **Metal** material with [Forged iron](https://github.com/StoryUniverseStudio/forged-iron), which is what the pictures here show, or with your own.
 
 The back of the plate is at Z = 0, the front faces +Z, and the slot points down, towards -Y. The origin is the middle of the round part of the keyhole. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -73,7 +73,13 @@ The loop and bolt need space in the wood. `Metal lock.blend` has a **Pocket cutt
 
 There's no mechanism inside. The keyhole and nail holes don't show at Background.
 
-## Ready-made pieces
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "chest-lock-100:Hero"
+```
 
 | Lock | Outline | Extras |
 |---|---|---|
@@ -84,19 +90,19 @@ There's no mechanism inside. The keyhole and nail holes don't show at Background
 | Hasp lock 100 | Square | Cover, slot and bolt for a hasp |
 | Drawer lock 60 | Oval | None |
 
-Covers and bolts are fixed in the ready-made ones, so use the adjustable lock for anything that moves. Nails aren't included, but [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) has some that fit.
+Covers and bolts are fixed in finished shapes made from these, so use the adjustable lock for anything that moves. Nails aren't included, but [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) has some that fit.
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero on the left, Standard in the middle, Background on the right, with no keyhole](images/detail-levels.jpg)
 
-| Level | File | Faces on Chest lock 100 |
-|---|---|---|
-| Hero | `Metal lock - Hero.blend` | About 33,100 |
-| Standard | `Metal lock - Standard.blend` | About 6,600 |
-| Background | `Metal lock - Background.blend` | 102 |
+| Level | Faces on Chest lock 100 |
+||---|---|
+| Hero | About 33,100 |
+| Standard | About 6,600 |
+| Background | 102 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -105,15 +111,11 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - The UV map is called `UVMap`. One UV unit is 1 metre.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for rust pits.
 
-## Rebuilding it
+## Changing the design
 
-The scripts are in `source`. They link to the node groups from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) and [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) and [metal-bar](https://github.com/StoryUniverseStudio/metal-bar), so clone those into folders beside this one first. Then, from this folder, run:
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
-
-Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and needed repositories are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -143,6 +145,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.3.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.2.0:** the adjustable file links to its parts instead of holding copies, so it needs their folders beside it. The shapes and settings are the same
 - **1.1.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.1.1:** adds asset.json, which lists the version and what this needs
